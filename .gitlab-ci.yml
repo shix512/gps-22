@@ -1,0 +1,28 @@
+image: python:3-slim
+
+stages:
+  - lint
+  - test
+
+before_script:
+  - pip install --upgrade pip
+  - if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+  - pip install pylint coverage
+
+pylint_job:
+  stage: lint
+  script:
+    - pylint *.py
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+test_and_coverage_job:
+  stage: test
+  script:
+    - coverage run test.py
+    - coverage report -m
+  coverage: '/TOTAL.*? (100(?:\.0+)?\%|[1-9]?\d(?:\.\d+)?\%)$/'
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
