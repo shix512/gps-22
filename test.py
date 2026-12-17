@@ -4,7 +4,8 @@ import transform
 
 
 class TestStringMethods(unittest.TestCase):
-"""Conjunt de proves unitàries."""
+    """Conjunt de proves unitàries."""
+
     def test_is_upper(self):
         """Comprova el primer cas de prova."""
         sting = transform.to_upper_case("hello")
